@@ -1,0 +1,26 @@
+name: RACK-2.0 Pipeline Self-Test
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Verify tools SHA-256 checksums
+        working-directory: 02_code/tools
+        run: sha256sum -c SHA256SUMS_tools.txt
+
+      - name: Run full pipeline self-test
+        run: python 02_code/tools/selftest_pipeline.py
