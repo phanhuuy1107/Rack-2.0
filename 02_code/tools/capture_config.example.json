@@ -1,0 +1,19 @@
+{
+  "baud": 921600,
+  "timeout_s": 30,
+  "adc_bits": 12,
+  "adc_signed": false,
+  "unit": "count",
+  "scale_s1": 1.0, "offset_s1": 0.0,
+  "scale_s2": 1.0, "offset_s2": 0.0,
+  "fs_min_hz": 8000,
+  "n_pre_min": 160,
+  "post_ms_min": 100.0,
+  "sensor1_id": "DIEN_SAU_G0",
+  "sensor2_id": "DIEN_SAU_G0",
+  "gain1": "", "gain2": "",
+  "trigger_method": "DIEN_SAU_G0 (vd: ext_hammer / threshold_s1s2)",
+  "block_id": "",
+  "session_id": "P01_S01",
+  "arm_command": "ARM\n"
+}
