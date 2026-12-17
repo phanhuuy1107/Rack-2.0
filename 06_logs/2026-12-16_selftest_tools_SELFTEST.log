@@ -1,0 +1,152 @@
+SELFTEST 2026-12-16 (UTC) - DU LIEU GIA LAP, KHONG PHAI LOG THUC NGHIEM
+Python 3.13 va 3.11 deu PASS
+SELFTEST - du lieu GIA LAP, khong phai du lieu nhom. Thu muc: /tmp/RACK_SELFTEST_6yrveaf3
+'M': 0.0003028030687356803, 'B': -0.08145070879033255}, 'energy5': {'A': 0.7892873026504594, 'M': 0.0008337919024707309, 'B': -0.7983229591455889}, 'energy20': {'A': 0.13885670917564202, 'M': 0.000600242296839928, 'B': -0.14078445190913255}}
+asymmetric peak100 36 / 36
+asymmetric energy100 12 / 36
+asymmetric energy5 36 / 36
+asymmetric energy20 12 / 36
+balanced peak100 12 / 36
+balanced energy100 12 / 36
+balanced energy5 36 / 36
+balanced energy20 12 / 36
+empty peak100 35 / 36
+empty energy100 35 / 36
+empty energy5 35 / 36
+empty energy20 35 / 36
+Invalid events count as failures; no tuning on test.
+
+empty peak100 35 /36 97.22 %
+empty energy100 35 /36 97.22 %
+empty energy5 35 /36 97.22 %
+empty energy20 35 /36 97.22 %
+balanced peak100 12 /36 33.33 %
+balanced energy100 12 /36 33.33 %
+balanced energy5 36 /36 100.0 %
+balanced energy20 12 /36 33.33 %
+asymmetric peak100 36 /36 100.0 %
+asymmetric energy100 12 /36 33.33 %
+asymmetric energy5 36 /36 100.0 %
+asymmetric energy20 12 /36 33.33 %
+
+ nhat 0.008687
+energy100 (B2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.08098; IQR cal lon nhat 0.0009697
+energy5 (M1): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.7885; IQR cal lon nhat 0.004933
+energy20 (M2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.1383; IQR cal lon nhat 0.001308
+Doi chieu results.csv: KHOP
+B1 peak100   cA =   0.492066  (n_cal=6/6)
+B1 peak100   cM = 0.00271936  (n_cal=6/6)
+B1 peak100   cB =  -0.500023  (n_cal=5/6)
+B2 energy100 cA =  0.0812816  (n_cal=6/6)
+B2 energy100 cM = 0.000302803  (n_cal=6/6)
+B2 energy100 cB = -0.0814507  (n_cal=5/6)
+M1 energy5   cA =   0.789287  (n_cal=6/6)
+M1 energy5   cM = 0.000833792  (n_cal=6/6)
+M1 energy5   cB =  -0.798323  (n_cal=5/6)
+M2 energy20  cA =   0.138857  (n_cal=6/6)
+M2 energy20  cM = 0.000600242  (n_cal=6/6)
+M2 energy20  cB =  -0.140784  (n_cal=5/6)
+Da ghi /tmp/RACK_SELFTEST_6yrveaf3/params
+
+# P01 - Bang doi chung va de xuat B*/M*
+
+Nguon: /tmp/RACK_SELFTEST_6yrveaf3/P01/summary_by_load.csv
+
+| Ma | Phuong phap | empty | balanced | asymmetric | Thap nhat | Toan bo | D bal (pp) | D asym (pp) |
+|---|---|---|---|---|---|---|---|---|
+| B1 | peak100 | 35/36 (97.22%) | 12/36 (33.33%) | 36/36 (100.0%) | 33.33% (balanced) | 83/108 (76.85%) | 63.89 | -2.78 |
+| B2 | energy100 | 35/36 (97.22%) | 12/36 (33.33%) | 12/36 (33.33%) | 33.33% (balanced) | 59/108 (54.63%) | 63.89 | 63.89 |
+| M1 | energy5 | 35/36 (97.22%) | 36/36 (100.0%) | 36/36 (100.0%) | 97.22% (empty) | 107/108 (99.07%) | -2.78 | -2.78 |
+| M2 | energy20 | 35/36 (97.22%) | 12/36 (33.33%) | 12/36 (33.33%) | 33.33% (balanced) | 59/108 (54.63%) | 63.89 | 63.89 |
+
+Accuracy tinh tren so luot du kien; luot FAIL/khong hop le tinh la sai.
+
+## De xuat B*/M* (can thay duyet)
+
+- B* = peak100 (B1): thang theo tieu chi 1/2
+- M* = energy5 (M1): thang theo tieu chi 1/2
+
+## Quy tac sang loc P01 (De cuong 3.2)
+- B* peak100 giam 63.89 diem % o mot tai (>=15): neu QC dat, kiem tra nguyen nhan, cua so 5/20 ms va ca sai; trinh de xuat P02.
+- M* tot hon B* o tai kem nhat trong pilot: chi la tin hieu tham do, chua chung minh tinh moi.
+- QC khong dat thi khong dien giai thuat toan (cong cu nay KHONG kiem tra QC).
+
+## Dong goi y cho protocol_lock.csv
+
+```
+field,value,evidence,approved_by,date
+baseline_B_star,peak100,04_results/p01_chon_BM/p01_doi_chung_4_phuong_phap.csv,,
+candidate_M_star,energy5,04_results/p01_chon_BM/p01_doi_chung_4_phuo
+# Doi chung cap peak100 (B1) vs energy5 (M1)
+
+Nguon: /tmp/RACK_SELFTEST_6yrveaf3/P01/results.csv
+
+| Nhom | Gia tri | n | B dung | M dung | Chi M dung | Chi B dung | Ca hai dung | Ca hai sai | M-B (pp) | D_B | D_M |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | all | 108 | 83 (76.85%) | 107 (99.07%) | 24 | 0 | 83 | 1 | 22.22 |  |  |
+| load | empty | 36 | 35 (97.22%) | 35 (97.22%) | 0 | 0 | 35 | 1 | 0.0 | 0.0 | 0.0 |
+| load | balanced | 36 | 12 (33.33%) | 36 (100.0%) | 24 | 0 | 12 | 0 | 66.67 | 63.89 | -2.78 |
+| load | asymmetric | 36 | 36 (100.0%) | 36 (100.0%) | 0 | 0 | 36 | 0 | 0.0 | -2.78 | -2.78 |
+Da ghi /tmp/RACK_SELFTEST_6yrveaf3/cap
+
+# Ho so ca loi
+
+Luot test: 108. Phuong phap: peak100, energy5.
+
+Nhan goi y tu dong, CHUA phai nguyen nhan. Moi ca can xem dang song, anh ga va nhat ky thu roi dien cot nguyen_nhan_xac_nhan.
+
+## So ca theo phuong phap va tai
+
+| Phuong phap | empty | balanced | asymmetric | Tong |
+|---|---|---|---|---|
+| peak100 (B1) | 1 | 24 | 0 | 25 |
+| energy5 (M1) | 1 | 0 | 0 | 1 |
+
+## Nhan goi y
+
+| Phuong phap | F_THU | F_QC | F_BIEN | F_TAI | F_P2 | F_KHAC |
+|---|---|---|---|---|---|---|
+| peak100 | 1 | 0 | 0 | 24 | 12 | 0 |
+| energy5 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+## Cap nham (vung chuan -> du doan)
+
+- energy5: B -> FAIL: 1
+- peak100: B -> FAIL: 1
+- peak100: B -> M: 12
+- peak100: M -> A: 12
+
+Mot luot co the co nhieu nhan. Khong sua nhan chuan/split sau test; khong xoa ca loi.
+Da ghi /tmp/RACK_SELFTEST_6yrveaf3/ca_loi/ca_loi.csv (26 dong)
+
+PASS: paired counts, FAIL, missing ID rejection (synthetic only)
+
+w | lap 3
+Enter = ARM roi go; s = bo qua (giu PENDING); q = dung phien: 
+2026-12-16T08:17:14 T001: khung seq=1 fs=8000 n_pre=160 n_post=801 flags=0x08 peak~(s1=559, s2=558) raw=T001.bin
+QC tu dong dat. o = OK; f = FAIL (loi thu nhin thay: ga long, tai dich...): o
+Ghi chu (tuy chon): 
+2026-12-16T08:17:14 T001: OK 
+
+=== T002 | cal | tai=empty | VUNG B-P1 | muc high | lap 2
+Enter = ARM roi go; s = bo qua (giu PENDING); q = dung phien: 
+2026-12-16T08:17:14 T002: khung seq=2 fs=8000 n_pre=160 n_post=801 flags=0x08 peak~(s1=391, s2=791) raw=T002.bin
+QC tu dong dat. o = OK; f = FAIL (loi thu nhin thay: ga long, tai dich...): o
+Ghi chu (tuy chon): 
+2026-12-16T08:17:14 T002: OK 
+
+=== T003 | cal | tai=empty | VUNG B-P1 | muc high | lap 1
+Enter = ARM roi go; s = bo qua (giu PENDING); q = dung phien: 
+2026-12-16T08:17:14 T003: khung seq=3 fs=8000 n_pre=160 n_post=801 flags=0x08 peak~(s1=393, s2=797) raw=T003.bin
+QC tu dong dat. o = OK; f = FAIL (loi thu nhin thay: ga long, tai dich...): o
+Ghi chu (tuy chon): 
+2026-12-16T08:17:14 T003: OK 
+
+=== T004 | cal | tai=empty | VUNG M-P1 | muc low | lap 1
+Enter = ARM roi go; s = bo qua (giu PENDING); q = dung phien: q
+2026-12-16T08:17:14 KET THUC phien
+
+QC: DAT
+Da ghi /tmp/RACK_SELFTEST_6yrveaf3/decoded.csv
+
+PASS SELFTEST toan chuoi (du lieu gia lap; khong phai bang chung nghien cuu)

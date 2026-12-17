@@ -1,0 +1,17 @@
+# Chạy thử 08/12/2026 – Python 3.13.18, Linux (máy đám mây của Claude, không phải máy nhóm)
+# LƯU Ý: đây là self-test / tái tính dữ liệu công bố, KHÔNG phải log thực nghiệm (HD mục 6).
+$ sha256sum -c SHA256SUMS.txt
+21 tệp OK, 0 lỗi
+$ python analyze.py --self-test (trong P01/)
+PASS feature self-test (synthetic unit test only)
+[exit=0]
+$ python check_published.py (trong P01/)
+12/12 post-hoc descriptive separation; no held-out validation; same load configuration.
+[exit=0]
+$ python audit_p01.py (trong P01/)
+Schedule OK; pending: 126 errors: 0
+Not ready for final pilot analysis
+[exit=1]
+$ python evaluate_p02.py --self-test (thư mục gốc)
+PASS: paired counts, FAIL, missing ID rejection (synthetic only)
+[exit=0]
