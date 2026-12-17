@@ -1,0 +1,13 @@
+test,impulse,zone,peak_a,peak_b,ratio_a_b,rule_prediction
+HT1_base,1,A,7,1.6,4.375,A
+HT1_base,2,M,2.5,3.5,0.714286,M
+HT1_base,3,B,2.1,10.2,0.205882,B
+HT2_base,1,A,15.3,4,3.825,A
+HT2_base,2,M,3.4,3.9,0.871795,M
+HT2_base,3,B,3,20.9,0.143541,B
+HT1_level1,1,A,38.7,4.5,8.6,A
+HT1_level1,2,M,10.8,13.7,0.788321,M
+HT1_level1,3,B,3.5,32.2,0.108696,B
+HT2_level1,1,A,38,3.3,11.515152,A
+HT2_level1,2,M,12.4,13.1,0.946565,M
+HT2_level1,3,B,4.1,32.1,0.127726,B

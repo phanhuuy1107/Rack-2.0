@@ -1,0 +1,14 @@
+﻿item,qty,unit_cost_vnd,source_quote,date,borrow_or_buy,notes
+[G1-Điện tử] Vi điều khiển STM32F103C8T6 (Blue Pill),1,70000,Ước tính tham khảo (chờ lấy link báo giá thực tế & duyệt G0),2026-12-11,buy,"Mua sau G0; chọn bản có thạch anh 8 MHz ổn định, kiểm tra nạp được ST-Link"
+[G1-Điện tử] Mạch nạp & gỡ lỗi ST-Link V2,1,50000,Ước tính tham khảo (ưu tiên hỏi mượn nếu lab/bạn có),2026-12-11,buy,Nạp firmware & debug STM32
+[G1-Điện tử] Mạch chuyển USB-UART CP2102 hoặc CH340,1,30000,Ước tính tham khảo (chờ lấy link báo giá thực tế),2026-12-11,buy,Truyền dữ liệu khung 960 mẫu về PC ở 921600 bps
+[G1-Điện tử] Đĩa cảm biến áp điện Piezo Ø27/35 mm,5,8000,Ước tính tham khảo (mua 5 cái chọn 2 cái đều nhất + dự phòng),2026-12-11,buy,Thành tiền 40.000 đ; kiểm tra độ đồng nhất khi QC G1
+[G1-Điện tử] IC Op-Amp đôi MCP6002-I/P (DIP-8) + Đế cắm 8P,2,22000,Ước tính tham khảo (rail-to-rail 3.3V),2026-12-11,buy,Thành tiền 44.000 đ (gồm 2 IC + 2 đế phòng hỏng khi hàn)
+[G1-Điện tử] Diode kẹp 1N4148 (8 con) + Điện trở 1% (1M/100k/10k/4.7k/1k) + Tụ (1uF/10nF/100nF/10uF),1,45000,Ước tính tham khảo (trọn gói linh kiện thụ động),2026-12-11,buy,"Mạch bảo vệ quá áp 0..3.3V, nguồn bias 1.65V và lọc RC 3.39 kHz"
+[G1-Điện tử] Cáp audio bọc nhiễu 2 ruột (3 m) + Testboard + Bo đục lỗ 7x9 cm + Dây jump/header,1,75000,Ước tính tham khảo (chờ lấy link báo giá thực tế),2026-12-11,buy,Cắt 2 đoạn cáp bọc nhiễu bằng chiều dài cho S1/S2; hàn cứng lên bo đục lỗ khi đo P01
+[G1-Cơ khí] Keo Epoxy 2 thành phần (AB) + dây rút nhựa giữ cáp,1,30000,Ước tính tham khảo,2026-12-11,buy,"Gá cứng S1/S2 đồng nhất, KHÔNG dùng băng keo xốp dày"
+"[G1-Cơ khí] Vật tư chế tạo con lắc kích thích 2 mức (bi thép ~50-100g, trục quay, thước độ, đế)",1,60000,Ước tính tham khảo,2026-12-11,buy,Tạo 2 mức góc 25°/45° lặp lại ổn định
+[G1-Kệ mẫu] Mô hình kệ thép V lỗ 2 khoang (nếu không mượn được từ trường),1,350000,Ước tính tham khảo (xin ý kiến thầy Chủ nhật 13/12/2026),2026-12-11,borrow_or_buy_pending,Ưu tiên hỏi mượn (0 đ); nếu tự mua bộ V30x30 mini cần báo thầy phần phát sinh so với trần 700k
+"[Dụng cụ] Đồng hồ vạn năng (VOM), bộ hàn thiếc, thước dây, cân điện tử",1,0,Hỏi mượn phòng thí nghiệm / bạn bè trước; nếu thiếu mới bổ sung,2026-12-11,borrow,Cần VOM để kiểm nguồn 3.3V & áp tĩnh 1.65V trước khi cắm vào ADC STM32
+[Dụng cụ] Vật tải thử (can/chai nước đóng nắp hoặc sách buộc dây),1,0,Tự chuẩn bị từ đồ dùng sẵn có,2026-12-11,borrow,Cân khối lượng chính xác và ràng cố định chống trượt rơi
+[G2/E03-Điều kiện] Màn hình OLED 0.96 I2C + 4 LED báo + Module microSD SPI + Nút nhấn + Hộp nhựa,1,125000,Ước tính tham khảo (CHỈ MUA SAU KHI QUA CỔNG G1/G2),2026-12-11,buy_after_G2,Không chi ở giai đoạn G0/G1

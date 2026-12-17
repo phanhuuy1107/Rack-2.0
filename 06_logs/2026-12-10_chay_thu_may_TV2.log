@@ -1,0 +1,57 @@
+# Chạy thử độc lập 10/12/2026 21:47:55 – Python 3.13.7, Windows 11 (10.0.26300-SP0) – máy TV2 (Phan Hữu Ý)
+# LƯU Ý: đây là self-test / tái tính dữ liệu công bố, KHÔNG phải log thực nghiệm P01/P02/E03 (HD mục 6).
+# Không sửa script hay dữ liệu nào khi chạy.
+
+$ Kiểm tra SHA256SUMS.txt của gói rà soát RACK_V2_ra_soat_TV2_20261210.zip (5 tệp)
+OK      00_DOC_TRUOC.md (4fe259fa5417...)
+OK      2026-12-09_chay_thu_may_nhom.log (83ed698cea06...)
+OK      Ket_luan_khoang_trong_RACK_V2_G0.md (8c38e47beb97...)
+OK      literature.csv (128f66337d5f...)
+OK      RACK_V2_tong_quan_tai_lieu_ra_soat.md (e4483b30fd7d...)
+Tổng: 5/5 khớp
+
+$ Kiểm tra SHA256SUMS.txt của bộ tệp gốc RACK_V2_De_cuong_Huong_dan.zip (21 mục)
+OK      ./01_De_cuong_RACK_V2.docx
+OK      ./02_Huong_dan_thuc_hien_RACK_V2.docx
+OK      ./P01/README.md
+OK      ./P01/analyze.py
+OK      ./P01/audit_p01.py
+OK      ./P01/check_published.py
+OK      ./P01/published_reanalysis.csv
+OK      ./P01/summarize.py
+OK      ./P01/trials.csv
+OK      ./P01/trials_original.csv
+OK      ./README.txt
+OK      ./bieu_mau/BOM.csv
+OK      ./bieu_mau/E03_events.csv
+OK      ./bieu_mau/E03_sessions.csv
+OK      ./bieu_mau/equipment.csv
+OK      ./bieu_mau/gate_report.csv
+OK      ./bieu_mau/literature.csv
+OK      ./bieu_mau/loads.csv
+OK      ./bieu_mau/protocol_lock.csv
+OK      ./bieu_mau/run_metadata.csv
+OK      ./evaluate_p02.py
+Tổng: 21/21 khớp, 0 khác, 0 thiếu
+
+$ python analyze.py --self-test (trong RACK_V2/P01/)
+PASS feature self-test (synthetic unit test only)
+[exit=0]
+
+$ python check_published.py (trong RACK_V2/P01/)
+12/12 post-hoc descriptive separation; no held-out validation; same load configuration.
+[exit=0]
+
+$ Kiểm tra SHA256 của published_reanalysis.csv sau khi chạy check_published.py
+SHA256: 52A1EF3488017BA1B2B8D803674F9113513DD0C24095157AB6CE37E36E6EA51E
+Đối chiếu giá trị kỳ vọng trong 00_DOC_TRUOC.md: KHỚP 100%
+
+$ python audit_p01.py (trong RACK_V2/P01/)
+Schedule OK; pending: 126 errors: 0
+STDERR: Not ready for final pilot analysis
+[exit=1]
+# exit=1 là dự kiến: 126 lượt P01 chưa thu.
+
+$ python evaluate_p02.py --self-test (trong RACK_V2/)
+PASS: paired counts, FAIL, missing ID rejection (synthetic only)
+[exit=0]

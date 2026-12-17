@@ -1,0 +1,1 @@
+trial_id,block_id,session_id,timestamp,load_id,sensor1_id,sensor2_id,fs_hz,unit,gain1,gain2,trigger_method,qc_clipping,qc_sync,qc_missing,raw_path,photo_path,note

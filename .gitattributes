@@ -1,0 +1,6 @@
+# Giữ nguyên từng byte (không tự đổi LF <-> CRLF) để bảo toàn SHA256SUMS.txt khi clone trên Windows/Linux
+02_code/** -text
+03_raw/** -text
+06_logs/*.log -text
+*.docx binary
+*.png binary

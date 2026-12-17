@@ -1,0 +1,47 @@
+# Chạy thử 09/12/2026 – Python 3.14.6, Windows 11 Home Single Language (10.0.26300) – máy nhóm
+# LƯU Ý: đây là self-test / tái tính dữ liệu công bố, KHÔNG phải log thực nghiệm (HD mục 6).
+# Không sửa script hay dữ liệu nào khi chạy.
+$ Kiểm tra SHA256SUMS.txt bằng PowerShell Get-FileHash (trong 02_code/)
+# Đường dẫn trong SHA256SUMS.txt theo bố cục gói gốc (./P01, ./bieu_mau); đối chiếu theo tên tệp ở bố cục RACK_RETURN.
+OK      ./01_De_cuong_RACK_V2.docx -> 00_protocol\01_De_cuong_RACK_V2.docx
+OK      ./02_Huong_dan_thuc_hien_RACK_V2.docx -> 00_protocol\02_Huong_dan_thuc_hien_RACK_V2.docx
+OK      ./P01/README.md -> 02_code\P01\README.md
+OK      ./P01/README.md -> 03_raw\P01\README.md
+OK      ./P01/analyze.py -> 02_code\P01\analyze.py
+OK      ./P01/analyze.py -> 03_raw\P01\analyze.py
+OK      ./P01/audit_p01.py -> 02_code\P01\audit_p01.py
+OK      ./P01/audit_p01.py -> 03_raw\P01\audit_p01.py
+OK      ./P01/check_published.py -> 02_code\P01\check_published.py
+OK      ./P01/check_published.py -> 03_raw\P01\check_published.py
+OK      ./P01/published_reanalysis.csv -> 03_raw\P01\published_reanalysis.csv
+OK      ./P01/summarize.py -> 02_code\P01\summarize.py
+OK      ./P01/summarize.py -> 03_raw\P01\summarize.py
+OK      ./P01/trials.csv -> 03_raw\P01\trials.csv
+OK      ./P01/trials_original.csv -> 03_raw\P01\trials_original.csv
+OK      ./README.txt -> 02_code\README.txt
+OK      ./bieu_mau/BOM.csv -> 00_protocol\BOM.csv
+OK      ./bieu_mau/E03_events.csv -> 03_raw\E03\E03_events.csv
+OK      ./bieu_mau/E03_sessions.csv -> 03_raw\E03\E03_sessions.csv
+OK      ./bieu_mau/equipment.csv -> 01_hardware\equipment.csv
+OK      ./bieu_mau/gate_report.csv -> 00_protocol\gate_report.csv
+KHAC    ./bieu_mau/literature.csv -> 00_protocol\literature.csv
+OK      ./bieu_mau/loads.csv -> 01_hardware\loads.csv
+OK      ./bieu_mau/protocol_lock.csv -> 00_protocol\protocol_lock.csv
+OK      ./bieu_mau/run_metadata.csv -> 03_raw\P01\run_metadata.csv
+OK      ./evaluate_p02.py -> 02_code\evaluate_p02.py
+Tổng: 25 khớp, 1 khác, 0 thiếu
+
+$ python analyze.py --self-test (trong 03_raw/P01/)
+PASS feature self-test (synthetic unit test only)
+[exit=0]
+$ python check_published.py (trong 03_raw/P01/)
+12/12 post-hoc descriptive separation; no held-out validation; same load configuration.
+[exit=0]
+$ python audit_p01.py (trong 03_raw/P01/)
+Schedule OK; pending: 126 errors: 0
+Not ready for final pilot analysis
+[exit=1]
+# exit=1 là dự kiến: 126 lượt P01 chưa thu.
+$ python evaluate_p02.py --self-test (trong 02_code/)
+PASS: paired counts, FAIL, missing ID rejection (synthetic only)
+[exit=0]
