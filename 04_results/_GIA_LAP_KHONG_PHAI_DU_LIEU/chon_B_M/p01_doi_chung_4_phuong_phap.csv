@@ -1,0 +1,5 @@
+method,code,window_ms,empty_correct,empty_acc_pct,empty_macro_f1,empty_valid,balanced_correct,balanced_acc_pct,balanced_macro_f1,balanced_valid,asymmetric_correct,asymmetric_acc_pct,asymmetric_macro_f1,asymmetric_valid,min_acc_pct,worst_load,all_correct,all_acc_pct,D_balanced_pp,D_asymmetric_pp,ge33_all_loads
+peak100,B1,100,35/36,97.22,0.9855,35,12/36,33.33,0.2222,36,36/36,100.0,1.0,36,33.33,balanced,83/108,76.85,63.89,-2.78,0
+energy100,B2,100,35/36,97.22,0.9855,35,12/36,33.33,0.1667,36,12/36,33.33,0.1667,36,33.33,balanced,59/108,54.63,63.89,63.89,0
+energy5,M1,5,35/36,97.22,0.9855,35,36/36,100.0,1.0,36,36/36,100.0,1.0,36,97.22,empty,107/108,99.07,-2.78,-2.78,1
+energy20,M2,20,35/36,97.22,0.9855,35,12/36,33.33,0.1667,36,12/36,33.33,0.1667,36,33.33,balanced,59/108,54.63,63.89,63.89,0

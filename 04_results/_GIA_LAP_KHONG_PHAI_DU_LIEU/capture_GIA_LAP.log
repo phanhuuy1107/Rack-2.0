@@ -1,0 +1,34 @@
+2027-01-01T04:55:13 BAT DAU phien P01_S01; trials=<thu_muc_tam>\sim\trials.csv sao luu=trials_truoc_phien_20270101_045513.csv; format=bin; unit=count scale=(1.0,1.0) analyze=co sim=True
+2027-01-01T04:55:13 T001: khung seq=1 fs=8000 n_pre=160 n_post=800 flags=0x18 raw=T001.bin
+  dt  : trung vi 125.0 us (min 125.0, max 125.0, lech 0.0%) -> fs 8000.0 Hz, khoang trong 0  [timestamp MCU]
+  khung: 960 mau, t = -20.0 .. 99.875 ms, 160 mau truoc trigger
+  S1  : min 1561 max 2610 | cham bien ADC 0 | dinh phang 1 | dinh 561.7 | nen 2.44 | du tru 36.3%
+  S2  : min 1561 max 2610 | cham bien ADC 0 | dinh phang 1 | dinh 561.8 | nen 2.62 | du tru 36.3%
+2027-01-01T04:55:13 T001: analyze.py chap nhan; r: peak100=-0.000, energy100=+0.002, energy5=+0.003, energy20=+0.002
+2027-01-01T04:55:13 T001: QC tu dong DAT
+2027-01-01T04:55:13 T001: OK 
+2027-01-01T04:55:13 T002: khung seq=2 fs=8000 n_pre=160 n_post=800 flags=0x18 raw=T002.bin
+  dt  : trung vi 125.0 us (min 125.0, max 125.0, lech 0.0%) -> fs 8000.0 Hz, khoang trong 0  [timestamp MCU]
+  khung: 960 mau, t = -20.0 .. 99.875 ms, 160 mau truoc trigger
+  S1  : min 553 max 3763 | cham bien ADC 0 | dinh phang 1 | dinh 1715.3 | nen 2.59 | du tru 8.1%
+  S2  : min 0 max 4095 | cham bien ADC 40 | dinh phang 13 | dinh 2047.7 | nen 2.33 | du tru 0.0%
+2027-01-01T04:55:13 T002: analyze.py chap nhan; r: peak100=-0.177, energy100=-0.572, energy5=-0.410, energy20=-0.548
+2027-01-01T04:55:13 T002: QC KHONG DAT: clipping s2
+2027-01-01T04:55:13 T002: FAIL clipping s2
+2027-01-01T04:55:13 T003: khung seq=3 fs=8000 n_pre=160 n_post=800 flags=0x18 raw=T003.bin
+  dt  : trung vi 125.0 us (min 125.0, max 375.0, lech 200.0%) -> fs 8000.0 Hz, khoang trong 1  [timestamp MCU]
+  khung: 960 mau, t = -20.0 .. 100.125 ms, 160 mau truoc trigger
+  S1  : min 1706 max 2441 | cham bien ADC 0 | dinh phang 1 | dinh 392.9 | nen 2.76 | du tru 40.4%
+  S2  : min 1363 max 2841 | cham bien ADC 0 | dinh phang 1 | dinh 793.2 | nen 2.7 | du tru 30.6%
+2027-01-01T04:55:13 T003: analyze.py SE LOAI: Need regular >=8 kHz paired samples
+2027-01-01T04:55:13 T003: QC KHONG DAT: dt lech 200.0% > 10% (khong deu); 1 khoang trong > 1,5 dt (mat mau)
+2027-01-01T04:55:13 T003: FAIL dt lech 200.0% > 10% (khong deu); 1 khoang trong > 1,5 dt (mat mau)
+2027-01-01T04:55:13 T004: khung seq=4 fs=8000 n_pre=160 n_post=800 flags=0x18 raw=T004.bin
+  dt  : trung vi 125.0 us (min 125.0, max 140.0, lech 12.0%) -> fs 8000.0 Hz, khoang trong 0  [timestamp MCU]
+  khung: 960 mau, t = -20.06 .. 100.115 ms, 159 mau truoc trigger
+  S1  : min 1561 max 2610 | cham bien ADC 0 | dinh phang 1 | dinh 562.2 | nen 2.3 | du tru 36.3%
+  S2  : min 1562 max 2606 | cham bien ADC 0 | dinh phang 1 | dinh 558.0 | nen 2.86 | du tru 36.4%
+2027-01-01T04:55:13 T004: analyze.py SE LOAI: Need regular >=8 kHz paired samples
+2027-01-01T04:55:13 T004: QC KHONG DAT: dt lech 12.0% > 10% (khong deu)
+2027-01-01T04:55:14 T004: FAIL dt lech 12.0% > 10% (khong deu)
+2027-01-01T04:55:14 KET THUC phien

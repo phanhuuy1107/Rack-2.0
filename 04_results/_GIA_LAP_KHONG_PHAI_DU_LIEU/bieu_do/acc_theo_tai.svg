@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70.0" y="24.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Accuracy theo tải – 4 phương pháp (GIẢ LẬP – không phải dữ liệu)</text>
+<line x1="70.0" y1="370.0" x2="630.0" y2="370.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="62.0" y="374.0" font-size="11" text-anchor="end" fill="#555" font-weight="normal">0%</text>
+<line x1="70.0" y1="306.0" x2="630.0" y2="306.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="62.0" y="310.0" font-size="11" text-anchor="end" fill="#555" font-weight="normal">20%</text>
+<line x1="70.0" y1="242.0" x2="630.0" y2="242.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="62.0" y="246.0" font-size="11" text-anchor="end" fill="#555" font-weight="normal">40%</text>
+<line x1="70.0" y1="178.0" x2="630.0" y2="178.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="62.0" y="182.0" font-size="11" text-anchor="end" fill="#555" font-weight="normal">60%</text>
+<line x1="70.0" y1="114.0" x2="630.0" y2="114.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="62.0" y="118.0" font-size="11" text-anchor="end" fill="#555" font-weight="normal">80%</text>
+<line x1="70.0" y1="50.0" x2="630.0" y2="50.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="62.0" y="54.0" font-size="11" text-anchor="end" fill="#555" font-weight="normal">100%</text>
+<line x1="70.0" y1="76.7" x2="630.0" y2="76.7" stroke="#444" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="634.0" y="80.7" font-size="11" text-anchor="start" fill="#444" font-weight="normal">33/36</text>
+<rect x="89.7" y="58.9" width="35.3" height="311.1" fill="#2a5d9f" stroke="none"/>
+<text x="107.3" y="54.9" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">35/36</text>
+<rect x="127.0" y="58.9" width="35.3" height="311.1" fill="#7fa7d9" stroke="none"/>
+<text x="144.7" y="54.9" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">35/36</text>
+<rect x="164.3" y="58.9" width="35.3" height="311.1" fill="#c4561d" stroke="none"/>
+<text x="182.0" y="54.9" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">35/36</text>
+<rect x="201.7" y="58.9" width="35.3" height="311.1" fill="#e8a273" stroke="none"/>
+<text x="219.3" y="54.9" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">35/36</text>
+<text x="163.3" y="390.0" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">Kệ trống</text>
+<rect x="276.3" y="263.3" width="35.3" height="106.7" fill="#2a5d9f" stroke="none"/>
+<text x="294.0" y="259.3" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">12/36</text>
+<rect x="313.7" y="263.3" width="35.3" height="106.7" fill="#7fa7d9" stroke="none"/>
+<text x="331.3" y="259.3" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">12/36</text>
+<rect x="351.0" y="50.0" width="35.3" height="320.0" fill="#c4561d" stroke="none"/>
+<text x="368.7" y="46.0" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">36/36</text>
+<rect x="388.3" y="263.3" width="35.3" height="106.7" fill="#e8a273" stroke="none"/>
+<text x="406.0" y="259.3" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">12/36</text>
+<text x="350.0" y="390.0" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">Tải cân bằng</text>
+<rect x="463.0" y="50.0" width="35.3" height="320.0" fill="#2a5d9f" stroke="none"/>
+<text x="480.7" y="46.0" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">36/36</text>
+<rect x="500.3" y="263.3" width="35.3" height="106.7" fill="#7fa7d9" stroke="none"/>
+<text x="518.0" y="259.3" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">12/36</text>
+<rect x="537.7" y="50.0" width="35.3" height="320.0" fill="#c4561d" stroke="none"/>
+<text x="555.3" y="46.0" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">36/36</text>
+<rect x="575.0" y="263.3" width="35.3" height="106.7" fill="#e8a273" stroke="none"/>
+<text x="592.7" y="259.3" font-size="10" text-anchor="middle" fill="#333" font-weight="normal">12/36</text>
+<text x="536.7" y="390.0" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">Tải lệch</text>
+<line x1="70.0" y1="370.0" x2="630.0" y2="370.0" stroke="#333" stroke-width="1"/>
+<rect x="650.0" y="100.0" width="14.0" height="14.0" fill="#2a5d9f" stroke="none"/>
+<text x="670.0" y="111.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">B1 peak100</text>
+<rect x="650.0" y="122.0" width="14.0" height="14.0" fill="#7fa7d9" stroke="none"/>
+<text x="670.0" y="133.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">B2 energy100</text>
+<rect x="650.0" y="144.0" width="14.0" height="14.0" fill="#c4561d" stroke="none"/>
+<text x="670.0" y="155.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">M1 energy5</text>
+<rect x="650.0" y="166.0" width="14.0" height="14.0" fill="#e8a273" stroke="none"/>
+<text x="670.0" y="177.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">M2 energy20</text>
+<text x="70.0" y="418.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal">Mẫu số = số lượt dự kiến/tải; lượt FAIL/không hợp lệ tính là sai. Nét đứt: 33/36 (mốc sàng lọc P01).</text>
+<text x="18.0" y="210.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" transform="rotate(-90 18.0 210.0)">Accuracy</text>
+</svg>

@@ -1,0 +1,128 @@
+SELFTEST - du lieu GIA LAP, khong phai du lieu nhom. Thu muc: <thu_muc_tam>
+a\Local\Temp\<thu_muc_tam>\pipe\bieu_do --label GIA LAP - khong phai du lieu  (cwd=<repo>\02_code\tools)
+Da ve 9 bieu do vao <thu_muc_tam>\pipe\bieu_do
+
+XONG. Ket qua: <thu_muc_tam>\pipe
+Log: <thu_muc_tam>\logs\2027-01-01_P01_pipeline.log
+Nhac lai: QC thiet bi thu cong van bat buoc; B*/M* la de xuat, can thay duyet.
+
+: thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.08098; IQR cal lon nhat 0.0009697
+energy5 (M1): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.7885; IQR cal lon nhat 0.004933
+energy20 (M2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.1383; IQR cal lon nhat 0.001308
+Doi chieu results.csv: KHOP
+B1 peak100   cA =   0.492066  (n_cal=6/6)
+B1 peak100   cM = 0.00271936  (n_cal=6/6)
+B1 peak100   cB =  -0.500023  (n_cal=5/6)
+B2 energy100 cA =  0.0812816  (n_cal=6/6)
+B2 energy100 cM = 0.000302803  (n_cal=6/6)
+B2 energy100 cB = -0.0814507  (n_cal=5/6)
+M1 energy5   cA =   0.789287  (n_cal=6/6)
+M1 energy5   cM = 0.000833792  (n_cal=6/6)
+M1 energy5   cB =  -0.798323  (n_cal=5/6)
+M2 energy20  cA =   0.138857  (n_cal=6/6)
+M2 energy20  cM = 0.000600242  (n_cal=6/6)
+M2 energy20  cB =  -0.140784  (n_cal=5/6)
+Da ghi <thu_muc_tam>\params
+
+# P01 - Bang doi chung va de xuat B*/M*
+
+Nguon: <thu_muc_tam>\P01\summary_by_load.csv
+
+| Ma | Phuong phap | empty | balanced | asymmetric | Thap nhat | Toan bo | D bal (pp) | D asym (pp) |
+|---|---|---|---|---|---|---|---|---|
+| B1 | peak100 | 35/36 (97.22%) | 12/36 (33.33%) | 36/36 (100.0%) | 33.33% (balanced) | 83/108 (76.85%) | 63.89 | -2.78 |
+| B2 | energy100 | 35/36 (97.22%) | 12/36 (33.33%) | 12/36 (33.33%) | 33.33% (balanced) | 59/108 (54.63%) | 63.89 | 63.89 |
+| M1 | energy5 | 35/36 (97.22%) | 36/36 (100.0%) | 36/36 (100.0%) | 97.22% (empty) | 107/108 (99.07%) | -2.78 | -2.78 |
+| M2 | energy20 | 35/36 (97.22%) | 12/36 (33.33%) | 12/36 (33.33%) | 33.33% (balanced) | 59/108 (54.63%) | 63.89 | 63.89 |
+
+Accuracy tinh tren so luot du kien; luot FAIL/khong hop le tinh la sai.
+
+## De xuat B*/M* (can thay duyet)
+
+- B* = peak100 (B1): thang theo tieu chi 1/2
+- M* = energy5 (M1): thang theo tieu chi 1/2
+
+## Quy tac sang loc P01 (De cuong 3.2)
+- B* peak100 giam 63.89 diem % o mot tai (>=15): neu QC dat, kiem tra nguyen nhan, cua so 5/20 ms va ca sai; trinh de xuat P02.
+- M* tot hon B* o tai kem nhat trong pilot: chi la tin hieu tham do, chua chung minh tinh moi.
+- QC khong dat thi khong dien giai thuat toan (cong cu nay KHONG kiem tra QC).
+
+## Dong goi y cho protocol_lock.csv
+
+```
+field,value,evidence,approved_by,date
+baseline_B_star,peak100,04_results/p01_chon_BM/p01_doi_chung_4_phuong_phap.csv,,
+candidate_M_star,energy5,04_results/p01
+# Doi chung cap peak100 (B1) vs energy5 (M1)
+
+Nguon: <thu_muc_tam>\P01\results.csv
+
+| Nhom | Gia tri | n | B dung | M dung | Chi M dung | Chi B dung | Ca hai dung | Ca hai sai | M-B (pp) | D_B | D_M |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | all | 108 | 83 (76.85%) | 107 (99.07%) | 24 | 0 | 83 | 1 | 22.22 |  |  |
+| load | empty | 36 | 35 (97.22%) | 35 (97.22%) | 0 | 0 | 35 | 1 | 0.0 | 0.0 | 0.0 |
+| load | balanced | 36 | 12 (33.33%) | 36 (100.0%) | 24 | 0 | 12 | 0 | 66.67 | 63.89 | -2.78 |
+| load | asymmetric | 36 | 36 (100.0%) | 36 (100.0%) | 0 | 0 | 36 | 0 | 0.0 | -2.78 | -2.78 |
+Da ghi <thu_muc_tam>\cap
+
+# Ho so ca loi
+
+Luot test: 108. Phuong phap: peak100, energy5.
+
+Nhan goi y tu dong, CHUA phai nguyen nhan. Moi ca can xem dang song, anh ga va nhat ky thu roi dien cot nguyen_nhan_xac_nhan.
+
+## So ca theo phuong phap va tai
+
+| Phuong phap | empty | balanced | asymmetric | Tong |
+|---|---|---|---|---|
+| peak100 (B1) | 1 | 24 | 0 | 25 |
+| energy5 (M1) | 1 | 0 | 0 | 1 |
+
+## Nhan goi y
+
+| Phuong phap | F_THU | F_QC | F_BIEN | F_TAI | F_P2 | F_KHAC |
+|---|---|---|---|---|---|---|
+| peak100 | 1 | 0 | 0 | 24 | 12 | 0 |
+| energy5 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+## Cap nham (vung chuan -> du doan)
+
+- energy5: B -> FAIL: 1
+- peak100: B -> FAIL: 1
+- peak100: B -> M: 12
+- peak100: M -> A: 12
+
+Mot luot co the co nhieu nhan. Khong sua nhan chuan/split sau test; khong xoa ca loi.
+Da ghi <thu_muc_tam>\ca_loi\ca_loi.csv (26 dong)
+
+PASS: paired counts, FAIL, missing ID rejection (synthetic only)
+
+ (mat mau)
+QC khong dat -> FAIL. Ghi chu them (Enter = dung ly do tu dong): 
+2027-01-01T04:56:32 T003: FAIL dt lech 200.0% > 10% (khong deu); 1 khoang trong > 1,5 dt (mat mau)
+
+=== T004 | cal | tai=empty | VUNG M-P1 | muc low | lap 1
+Enter = ARM roi go; s = bo qua (giu PENDING); q = dung phien: 
+2027-01-01T04:56:32 T004: khung seq=4 fs=8000 n_pre=160 n_post=800 flags=0x18 raw=T004.bin
+  dt  : trung vi 125.0 us (min 125.0, max 140.0, lech 12.0%) -> fs 8000.0 Hz, khoang trong 0  [timestamp MCU]
+  khung: 960 mau, t = -20.06 .. 100.115 ms, 159 mau truoc trigger
+  S1  : min 1561 max 2610 | cham bien ADC 0 | dinh phang 1 | dinh 562.2 | nen 2.3 | du tru 36.3%
+  S2  : min 1562 max 2606 | cham bien ADC 0 | dinh phang 1 | dinh 558.0 | nen 2.86 | du tru 36.4%
+2027-01-01T04:56:32 T004: analyze.py SE LOAI: Need regular >=8 kHz paired samples
+2027-01-01T04:56:32 T004: QC KHONG DAT: dt lech 12.0% > 10% (khong deu)
+QC khong dat -> FAIL. Ghi chu them (Enter = dung ly do tu dong): 
+2027-01-01T04:56:32 T004: FAIL dt lech 12.0% > 10% (khong deu)
+
+=== T005 | cal | tai=empty | VUNG M-P1 | muc high | lap 2
+Enter = ARM roi go; s = bo qua (giu PENDING); q = dung phien: q
+2027-01-01T04:56:32 KET THUC phien
+
+  dt  : trung vi 125.0 us (min 125.0, max 125.0, lech 0.0%) -> fs 8000.0 Hz, khoang trong 0  [timestamp MCU]
+  khung: 960 mau, t = -20.0 .. 99.875 ms, 160 mau truoc trigger
+  S1  : min 1561 max 2610 | cham bien ADC 0 | dinh phang 1 | dinh 561.7 | nen 2.44 | du tru 36.3%
+  S2  : min 1561 max 2610 | cham bien ADC 0 | dinh phang 1 | dinh 561.8 | nen 2.62 | du tru 36.3%
+QC: DAT
+Da ghi <thu_muc_tam>\decoded.csv
+analyze.py chap nhan; r: peak100=-0.000, energy100=+0.002, energy5=+0.003, energy20=+0.002
+
+PASS SELFTEST toan chuoi (du lieu gia lap; khong phai bang chung nghien cuu)

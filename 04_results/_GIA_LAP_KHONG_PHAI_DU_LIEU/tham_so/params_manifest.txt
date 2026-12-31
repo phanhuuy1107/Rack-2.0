@@ -1,0 +1,13 @@
+version: P01_20270101
+created: 2027-01-01T04:55:11
+trials: <thu_muc_tam>\P01\trials.csv  sha256=af41862574faae69d73a40c96b103462f73fef3a2db27b312176b0366dc36b5f
+analyze.py: <thu_muc_tam>\P01\analyze.py  sha256=8d826911f969b7606832035ec7c6f35775b6edb02a2d8bec056a9d22fdd758fa
+signals: <thu_muc_tam>\P01\signals
+cal hop le: 17 / 18
+test hop le: 107 / 108
+
+peak100 (B1): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.4893; IQR cal lon nhat 0.008687
+energy100 (B2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.08098; IQR cal lon nhat 0.0009697
+energy5 (M1): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.7885; IQR cal lon nhat 0.004933
+energy20 (M2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.1383; IQR cal lon nhat 0.001308
+Doi chieu results.csv: KHOP

@@ -1,0 +1,15 @@
+{
+  "trang_thai": "DE XUAT - thay va nhom duyet truoc khi do, sau do khong doi",
+  "nguoi_duyet": "",
+  "ngay_duyet": "",
+  "so_khung_NEN_toi_thieu": 3,
+  "so_khung_LB_toi_thieu": 5,
+  "offset_lech_giua_dai_pct_FS": 5.0,
+  "nhieu_nen_std_pct_FS": 0.5,
+  "bien_do_LB_toi_thieu_pct_FS": 10.0,
+  "gain_lech_pct": 5.0,
+  "gain_tan_man_pct": 2.0,
+  "lech_thoi_gian_mau": 0.5,
+  "tuong_quan_min": 0.99,
+  "du_tru_bien_ADC_pct": 10.0
+}
