@@ -1,6 +1,6 @@
 # 02_code/tools – Bộ công cụ bổ sung RACK V2 (TV1)
 
-Viết ngày 16/12/2026. Python ≥ 3.10, chỉ thư viện chuẩn (riêng `capture_pc_mcu.py` khi nối cổng thật cần `pyserial`).
+Viết ngày 16/12/2026, cập nhật 29/12/2026 (khung 960 mẫu, kiểm Δt/clipping tức thì, chạy P01 một lệnh, biểu đồ 3 tải). Python ≥ 3.10, chỉ thư viện chuẩn (riêng `capture_pc_mcu.py` khi nối cổng thật cần `pyserial`).
 **Không sửa** `P01/analyze.py`, `evaluate_p02.py`, `summarize.py`, `audit_p01.py` của gói gốc (SHA256 trong `02_code/SHA256SUMS.txt` giữ nguyên).
 Các công cụ dưới đây nạp lại đúng hàm `features()` của `P01/analyze.py`, nên tham số và ca lỗi khớp với `results.csv`.
 
@@ -10,7 +10,9 @@ Chưa có dữ liệu đo của nhóm. Mọi kết quả trong `selftest_pipelin
 
 | Tệp | Việc | Khi nào dùng |
 |---|---|---|
-| `capture_pc_mcu.py` | Thu dữ liệu PC ← MCU theo lịch `trials.csv`: ARM, nhận khung, kiểm CRC/fs/mất mẫu/clipping, lưu `.bin` gốc + `signals/Txxx.csv`, chỉ điền `status`/`note`, thêm dòng `run_metadata.csv`, ghi log | G1 (P01), G3 (P02) sau khi chốt thiết bị |
+| `capture_pc_mcu.py` | Thu dữ liệu PC ← STM32 (USB-CDC/UART) theo lịch `trials.csv`: ARM, nhận khung 960 mẫu (nhị phân hoặc văn bản), **in ngay** Δt/fs/khoảng trống, clipping từng kênh, độ dài, và kết quả chạy `features()` của analyze.py; lưu khung gốc + `signals/Txxx.csv`, chỉ điền `status`/`note`, thêm dòng `run_metadata.csv`, ghi log. `--simulate --sim-faults` để tập nhận lỗi | G1 (P01), G3 (P02) |
+| `run_p01_pipeline.py` | Một lệnh: audit_p01 → analyze → summarize (script gốc) → tham số → chọn B\*/M\* → bảng cặp → ca lỗi → biểu đồ; log vào `06_logs`. Dừng nếu audit còn PENDING | Sau khi thu đủ 126 lượt |
+| `plot_p01.py` | Biểu đồ SVG theo 3 tải: accuracy 4 phương pháp, ma trận nhầm từng tải (giữ FAIL), phân bố r với cA/cM/cB | Gọi trong pipeline |
 | `KHUNG_TRUYEN_PC_MCU.md` | Đặc tả khung nhị phân MCU phải gửi (TV2 làm firmware theo) | G0–G1 |
 | `capture_config.example.json` | Mẫu cấu hình: baud, ADC, đơn vị, sensor ID, gain, trigger, session | Chép thành `capture_config.json`, điền sau G0 |
 | `export_params.py` | Xuất **cA/cM/cB** cho 4 phương pháp, r từng lượt, sai lệch r theo tải, `centroids.h` cho firmware, manifest SHA256 | Sau `analyze.py` |
@@ -27,16 +29,17 @@ python selftest_pipeline.py
 python capture_pc_mcu.py --list-ports
 python capture_pc_mcu.py --config capture_config.json --port COM5 --trials ../../03_raw/P01/trials.csv --signals ../../03_raw/P01/signals --raw ../../03_raw/P01/raw_mcu --metadata ../../03_raw/P01/run_metadata.csv --log ../../06_logs/capture_P01_S01.log
 
-cd ../../03_raw/P01
-python audit_p01.py
-python analyze.py trials.csv signals results.csv > ../../06_logs/analyze_P01.log
-python summarize.py results.csv
-cd ../../02_code/tools
-
-python export_params.py ../../03_raw/P01/trials.csv ../../03_raw/P01/signals ../../04_results/P01_params --results ../../03_raw/P01/results.csv --version P01_YYYYMMDD
-python select_bstar_mstar.py ../../03_raw/P01/summary_by_load.csv ../../04_results/p01_chon_BM
-python paired_table.py ../../03_raw/P01/results.csv peak100 energy5 ../../04_results/p01_doi_chung --metadata ../../03_raw/P01/run_metadata.csv
-python error_cases.py ../../04_results/P01_params ../../03_raw/P01/signals ../../04_results/ca_loi/P01 --methods peak100,energy100,energy5,energy20 --metadata ../../03_raw/P01/run_metadata.csv --svg
+python run_p01_pipeline.py --label "P01 du lieu nhom"
+```
+Kết quả vào `04_results/P01/` (tham_so, chon_B_M, doi_chung, ca_loi, bieu_do), log vào `06_logs/<ngày>_P01_pipeline.log`.
+Chạy từng bước bằng tay (nếu cần):
+```
+cd ../../03_raw/P01 && python audit_p01.py && python analyze.py trials.csv signals results.csv && python summarize.py results.csv && cd ../../02_code/tools
+python export_params.py ../../03_raw/P01/trials.csv ../../03_raw/P01/signals ../../04_results/P01/tham_so --results ../../03_raw/P01/results.csv --version P01_YYYYMMDD
+python select_bstar_mstar.py ../../03_raw/P01/summary_by_load.csv ../../04_results/P01/chon_B_M
+python paired_table.py ../../03_raw/P01/results.csv peak100 energy5 ../../04_results/P01/doi_chung --metadata ../../03_raw/P01/run_metadata.csv
+python error_cases.py ../../04_results/P01/tham_so ../../03_raw/P01/signals ../../04_results/P01/ca_loi --metadata ../../03_raw/P01/run_metadata.csv --svg
+python plot_p01.py ../../03_raw/P01/summary_by_load.csv ../../04_results/P01/tham_so ../../04_results/P01/bieu_do
 ```
 Thay `peak100 energy5` bằng B\*/M\* do `select_bstar_mstar.py` đề xuất. Nếu B1/B2 hòa, thêm `--tie-baseline peak100` hoặc `energy100` theo chi phí thực tế (nhóm quyết, ghi lý do).
 
@@ -56,6 +59,26 @@ Có 4 bộ (12 số) ở P01; P02 cal lại **một lần** khi kệ trống, kh
 
 ## Giới hạn
 
-- QC tự động trong `capture_pc_mcu.py` (CRC, fs khai báo, cờ overrun, chạm biên ADC, độ dài) không thay QC thiết bị thủ công ở G1. fs trong khung là cấu hình timer MCU, cần kiểm bằng tín hiệu chuẩn (lưu ở `03_raw/thiet_bi`).
+- QC tự động trong `capture_pc_mcu.py` không thay QC thiết bị thủ công ở G1. Δt chỉ là “đo thật” khi firmware gửi timestamp từng mẫu (cờ bit4 hoặc dạng văn bản); timestamp vẫn dùng đồng hồ của MCU, nên vẫn cần kiểm fs bằng tín hiệu chuẩn (lưu ở `03_raw/thiet_bi`).
+- Biểu đồ là SVG (chèn thẳng vào Word/PowerPoint 365); không cần cài matplotlib.
 - Nhãn gợi ý ca lỗi và ngưỡng SNR/biên chỉ để sắp xếp; nếu đưa vào báo cáo, khóa ngưỡng trước khi xem test.
 - Khi nhóm chốt MCU khác STM32 Dual ADC, chỉ cần firmware gửi đúng khung trong `KHUNG_TRUYEN_PC_MCU.md`.
+
+## Bổ sung G1 (29/12/2026): loopback, tiến độ, đối chiếu ngưỡng
+
+| Tệp | Việc |
+|---|---|
+| `loopback_qc.py` + `nguong_loopback.json` | Loopback 2 kênh: offset, nhiễu nền, gain S2/S1, lệch thời gian, clipping, Δt. Ngưỡng là **đề xuất**, thầy duyệt rồi ghi `nguoi_duyet` trước khi đo |
+| `doi_chieu_nguong.py` | `--tien-do` khi đang đo; sau khi đủ 126 lượt: cổng QC → ngưỡng ≥33/36 và giảm ≥15 điểm % → điền `05_report/Mau_bao_cao_thay_P01.docx` |
+| `selftest_g1.py` | Chạy thử hai công cụ trên bằng dữ liệu giả lập |
+
+Phiếu in để đo: `00_protocol/Phieu_do_G1_Loopback_P01.docx`. Chạy từ `02_code/tools`:
+```
+python selftest_g1.py
+python loopback_qc.py thu --port COM5 --config capture_config.json --out ../../03_raw/thiet_bi/loopback_YYYYMMDD
+python doi_chieu_nguong.py --tien-do
+python run_p01_pipeline.py --label "P01 du lieu nhom"
+python doi_chieu_nguong.py --loopback ../../03_raw/thiet_bi/loopback_YYYYMMDD/loopback_ket_luan.json
+```
+Nếu dùng DAQ/dao động ký thay cho MCU: đặt các tệp CSV `t_ms,s1,s2` tên `NEN_01.csv`, `LB_01.csv`… vào một thư mục rồi chạy `python loopback_qc.py kiem THU_MUC --config capture_config.json` (`adc_bits`, `scale_s*`, `offset_s*` phải khớp thiết bị).
+Báo cáo chỉ kết luận theo ngưỡng khi mọi mục QC đạt.

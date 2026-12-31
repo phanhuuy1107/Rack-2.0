@@ -1,0 +1,17 @@
+PASS loopback dat: DAT
+PASS loopback dat_xung: DAT
+PASS loopback gain: KHONG DAT
+PASS loopback tre: KHONG DAT
+PASS loopback offset: KHONG DAT
+PASS loopback clip: KHONG DAT
+PASS loopback mat_mau: KHONG DAT
+PASS loopback khong_ts: CHUA DU
+PASS nguong n1_33_ca_ba
+PASS nguong n3_32
+PASS nguong n3_giam5
+PASS nguong n2_giam6
+PASS nguong n2_do_fail
+PASS nguong n0_clip
+PASS thieu loopback -> khong dien giai
+PASS con PENDING -> tu choi doi chieu; --tien-do chay duoc
+PASS SELFTEST G1 (du lieu gia lap, khong phai bang chung nghien cuu)

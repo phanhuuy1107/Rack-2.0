@@ -1,0 +1,167 @@
+#### RACK V2 P01 pipeline 2027-01-01T04:55:07 | nhan: GIA LAP - khong phai du lieu
+sha256 trials.csv: af41862574faae69d73a40c96b103462f73fef3a2db27b312176b0366dc36b5f
+sha256 trials_original.csv: 63de68a9f2dd9db71bcb5d55b08d9d2d7b7cf0fe5921d99302e97fb96ed9368d
+sha256 analyze.py: 8d826911f969b7606832035ec7c6f35775b6edb02a2d8bec056a9d22fdd758fa
+sha256 audit_p01.py: 3507e1cc9ee0e2e68be4019bd735a688107f2cc933529c298af9bfece536f6ee
+sha256 summarize.py: 221ddf0085716af5437cae95f1aa7466f106acdf659b2226da24e1e5c246c2b8
+
+===== audit_p01: python audit_p01.py  (cwd=<thu_muc_tam>\P01)
+Schedule OK; pending: 0 errors: 0
+PASS schedule and file checks; manual hardware QC still required
+
+===== analyze: python analyze.py trials.csv signals results.csv  (cwd=<thu_muc_tam>\P01)
+Calibration valid: 17 invalid: 1
+Centroids {'peak100': {'A': 0.4920659697641807, 'M': 0.002719355521030145, 'B': -0.5000226124044562}, 'energy100': {'A': 0.08128159529549356, 'M': 0.0003028030687356803, 'B': -0.08145070879033255}, 'energy5': {'A': 0.7892873026504594, 'M': 0.0008337919024707309, 'B': -0.7983229591455889}, 'energy20': {'A': 0.13885670917564202, 'M': 0.000600242296839928, 'B': -0.14078445190913255}}
+asymmetric peak100 36 / 36
+asymmetric energy100 12 / 36
+asymmetric energy5 36 / 36
+asymmetric energy20 12 / 36
+balanced peak100 12 / 36
+balanced energy100 12 / 36
+balanced energy5 36 / 36
+balanced energy20 12 / 36
+empty peak100 35 / 36
+empty energy100 35 / 36
+empty energy5 35 / 36
+empty energy20 35 / 36
+Invalid events count as failures; no tuning on test.
+
+===== summarize: python summarize.py results.csv  (cwd=<thu_muc_tam>\P01)
+empty peak100 35 /36 97.22 %
+empty energy100 35 /36 97.22 %
+empty energy5 35 /36 97.22 %
+empty energy20 35 /36 97.22 %
+balanced peak100 12 /36 33.33 %
+balanced energy100 12 /36 33.33 %
+balanced energy5 36 /36 100.0 %
+balanced energy20 12 /36 33.33 %
+asymmetric peak100 36 /36 100.0 %
+asymmetric energy100 12 /36 33.33 %
+asymmetric energy5 36 /36 100.0 %
+asymmetric energy20 12 /36 33.33 %
+
+===== export_params: python <repo>\02_code\tools\export_params.py <thu_muc_tam>\P01\trials.csv <thu_muc_tam>\P01\signals <thu_muc_tam>\pipe\tham_so --results <thu_muc_tam>\P01\results.csv --analyze <thu_muc_tam>\P01\analyze.py --version P01_20270101  (cwd=<repo>\02_code\tools)
+version: P01_20270101
+created: 2027-01-01T04:55:11
+trials: <thu_muc_tam>\P01\trials.csv  sha256=af41862574faae69d73a40c96b103462f73fef3a2db27b312176b0366dc36b5f
+analyze.py: <thu_muc_tam>\P01\analyze.py  sha256=8d826911f969b7606832035ec7c6f35775b6edb02a2d8bec056a9d22fdd758fa
+signals: <thu_muc_tam>\P01\signals
+cal hop le: 17 / 18
+test hop le: 107 / 108
+
+peak100 (B1): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.4893; IQR cal lon nhat 0.008687
+energy100 (B2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.08098; IQR cal lon nhat 0.0009697
+energy5 (M1): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.7885; IQR cal lon nhat 0.004933
+energy20 (M2): thu tu giam dan A>M>B; khoang cach centroid nho nhat 0.1383; IQR cal lon nhat 0.001308
+Doi chieu results.csv: KHOP
+B1 peak100   cA =   0.492066  (n_cal=6/6)
+B1 peak100   cM = 0.00271936  (n_cal=6/6)
+B1 peak100   cB =  -0.500023  (n_cal=5/6)
+B2 energy100 cA =  0.0812816  (n_cal=6/6)
+B2 energy100 cM = 0.000302803  (n_cal=6/6)
+B2 energy100 cB = -0.0814507  (n_cal=5/6)
+M1 energy5   cA =   0.789287  (n_cal=6/6)
+M1 energy5   cM = 0.000833792  (n_cal=6/6)
+M1 energy5   cB =  -0.798323  (n_cal=5/6)
+M2 energy20  cA =   0.138857  (n_cal=6/6)
+M2 energy20  cM = 0.000600242  (n_cal=6/6)
+M2 energy20  cB =  -0.140784  (n_cal=5/6)
+Da ghi <thu_muc_tam>\pipe\tham_so
+
+===== select_bstar_mstar: python <repo>\02_code\tools\select_bstar_mstar.py <thu_muc_tam>\P01\summary_by_load.csv <thu_muc_tam>\pipe\chon_B_M --tie-baseline peak100  (cwd=<repo>\02_code\tools)
+# P01 - Bang doi chung va de xuat B*/M*
+
+Nguon: <thu_muc_tam>\P01\summary_by_load.csv
+
+| Ma | Phuong phap | empty | balanced | asymmetric | Thap nhat | Toan bo | D bal (pp) | D asym (pp) |
+|---|---|---|---|---|---|---|---|---|
+| B1 | peak100 | 35/36 (97.22%) | 12/36 (33.33%) | 36/36 (100.0%) | 33.33% (balanced) | 83/108 (76.85%) | 63.89 | -2.78 |
+| B2 | energy100 | 35/36 (97.22%) | 12/36 (33.33%) | 12/36 (33.33%) | 33.33% (balanced) | 59/108 (54.63%) | 63.89 | 63.89 |
+| M1 | energy5 | 35/36 (97.22%) | 36/36 (100.0%) | 36/36 (100.0%) | 97.22% (empty) | 107/108 (99.07%) | -2.78 | -2.78 |
+| M2 | energy20 | 35/36 (97.22%) | 12/36 (33.33%) | 12/36 (33.33%) | 33.33% (balanced) | 59/108 (54.63%) | 63.89 | 63.89 |
+
+Accuracy tinh tren so luot du kien; luot FAIL/khong hop le tinh la sai.
+
+## De xuat B*/M* (can thay duyet)
+
+- B* = peak100 (B1): thang theo tieu chi 1/2
+- M* = energy5 (M1): thang theo tieu chi 1/2
+
+## Quy tac sang loc P01 (De cuong 3.2)
+- B* peak100 giam 63.89 diem % o mot tai (>=15): neu QC dat, kiem tra nguyen nhan, cua so 5/20 ms va ca sai; trinh de xuat P02.
+- M* tot hon B* o tai kem nhat trong pilot: chi la tin hieu tham do, chua chung minh tinh moi.
+- QC khong dat thi khong dien giai thuat toan (cong cu nay KHONG kiem tra QC).
+
+## Dong goi y cho protocol_lock.csv
+
+```
+field,value,evidence,approved_by,date
+baseline_B_star,peak100,04_results/p01_chon_BM/p01_doi_chung_4_phuong_phap.csv,,
+candidate_M_star,energy5,04_results/p01_chon_BM/p01_doi_chung_4_phuong_phap.csv,,
+windows_ms,100 (B*) / 5 (M*),,,
+```
+
+===== paired_table: python <repo>\02_code\tools\paired_table.py <thu_muc_tam>\P01\results.csv peak100 energy5 <thu_muc_tam>\pipe\doi_chung  (cwd=<repo>\02_code\tools)
+# Doi chung cap peak100 (B1) vs energy5 (M1)
+
+Nguon: <thu_muc_tam>\P01\results.csv
+
+| Nhom | Gia tri | n | B dung | M dung | Chi M dung | Chi B dung | Ca hai dung | Ca hai sai | M-B (pp) | D_B | D_M |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | all | 108 | 83 (76.85%) | 107 (99.07%) | 24 | 0 | 83 | 1 | 22.22 |  |  |
+| load | empty | 36 | 35 (97.22%) | 35 (97.22%) | 0 | 0 | 35 | 1 | 0.0 | 0.0 | 0.0 |
+| load | balanced | 36 | 12 (33.33%) | 36 (100.0%) | 24 | 0 | 12 | 0 | 66.67 | 63.89 | -2.78 |
+| load | asymmetric | 36 | 36 (100.0%) | 36 (100.0%) | 0 | 0 | 36 | 0 | 0.0 | -2.78 | -2.78 |
+Da ghi <thu_muc_tam>\pipe\doi_chung
+
+===== error_cases: python <repo>\02_code\tools\error_cases.py <thu_muc_tam>\pipe\tham_so <thu_muc_tam>\P01\signals <thu_muc_tam>\pipe\ca_loi --svg  (cwd=<repo>\02_code\tools)
+# Ho so ca loi
+
+Luot test: 108. Phuong phap: peak100, energy100, energy5, energy20.
+
+Nhan goi y tu dong, CHUA phai nguyen nhan. Moi ca can xem dang song, anh ga va nhat ky thu roi dien cot nguyen_nhan_xac_nhan.
+
+## So ca theo phuong phap va tai
+
+| Phuong phap | empty | balanced | asymmetric | Tong |
+|---|---|---|---|---|
+| peak100 (B1) | 1 | 24 | 0 | 25 |
+| energy100 (B2) | 1 | 24 | 24 | 49 |
+| energy5 (M1) | 1 | 0 | 0 | 1 |
+| energy20 (M2) | 1 | 24 | 24 | 49 |
+
+## Nhan goi y
+
+| Phuong phap | F_THU | F_QC | F_BIEN | F_TAI | F_P2 | F_KHAC |
+|---|---|---|---|---|---|---|
+| peak100 | 1 | 0 | 0 | 24 | 12 | 0 |
+| energy100 | 1 | 0 | 0 | 48 | 24 | 0 |
+| energy5 | 1 | 0 | 0 | 0 | 0 | 0 |
+| energy20 | 1 | 0 | 0 | 48 | 24 | 0 |
+
+## Cap nham (vung chuan -> du doan)
+
+- energy100: A -> B: 12
+- energy100: B -> A: 12
+- energy100: B -> FAIL: 1
+- energy100: M -> A: 12
+- energy100: M -> B: 12
+- energy20: A -> B: 12
+- energy20: B -> A: 12
+- energy20: B -> FAIL: 1
+- energy20: M -> A: 12
+- energy20: M -> B: 12
+- energy5: B -> FAIL: 1
+- peak100: B -> FAIL: 1
+- peak100: B -> M: 12
+- peak100: M -> A: 12
+
+Mot luot co the co nhieu nhan. Khong sua nhan chuan/split sau test; khong xoa ca loi.
+Da ghi <thu_muc_tam>\pipe\ca_loi\ca_loi.csv (124 dong)
+
+===== plot_p01: python <repo>\02_code\tools\plot_p01.py <thu_muc_tam>\P01\summary_by_load.csv <thu_muc_tam>\pipe\tham_so <thu_muc_tam>\pipe\bieu_do --label GIA LAP - khong phai du lieu  (cwd=<repo>\02_code\tools)
+Da ve 9 bieu do vao <thu_muc_tam>\pipe\bieu_do
+
+XONG. Ket qua: <thu_muc_tam>\pipe
+Log: <thu_muc_tam>\logs\2027-01-01_P01_pipeline.log
+Nhac lai: QC thiet bi thu cong van bat buoc; B*/M* la de xuat, can thay duyet.
