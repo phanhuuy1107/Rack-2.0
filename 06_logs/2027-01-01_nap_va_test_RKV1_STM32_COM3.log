@@ -1,0 +1,24 @@
+=== RACK V2.0 — NHAT KY KIEM CHUNG PHAN CUNG & FIRMWARE G1 ===
+Ngay: 2027-01-01 22:12 (UTC+7)
+Nguoi thuc hien: TV2 (Phan Huu Y)
+Thiet bi:
+  - MCU: MKE-K06 STM32F103C8T6 Blue Pill (HShop, chip ST chinh hang)
+  - Mach nap: Mini ST-Link V2 (The Gioi IC #671552, driver WinUSB via Zadig 2.9)
+  - USB-UART: CP2102 (The Gioi IC #671552, Silicon Labs VCP driver, COM3 @ 921600 bps)
+Firmware: 02_code/firmware/src/main.c (PlatformIO Core 6.2.0, framework-stm32cubef1 1.8.7)
+  - RAM:   12836 / 20480 bytes (62.7%)
+  - Flash:  7772 / 65536 bytes (11.9%)
+  - Upload (OpenOCD 0.12.0 + ST-Link V2): Programming Finished -> Verified OK
+
+Ket qua kiem tra giao tiep PC <-> MCU bang capture_pc_mcu.py (TV1):
+  - PORT: COM3 (Silicon Labs CP210x USB to UART Bridge, VID:PID=10C4:EA60)
+  - Lenh PING -> 'PONG RKV1'
+  - Lenh TRIG -> RKV1 FRAME OK:
+      bytes=3872, elapsed=147.2 ms (<= 200 ms)
+      seq=1, fs=8000 Hz, n_pre=160 (-20 ms), n_post=801 (0..+100 ms), flags=0x00
+      tick_us=25548137, counter0=4021949
+      s1 min/mean/max = 2021 / 2106.9 / 2210 (chan PA0 tha noi, chua gan AFE)
+      s2 min/mean/max = 2020 / 2105.0 / 2210 (chan PA1 tha noi, chua gan AFE)
+      CRC-32: PASS
+      QC (capture_pc_mcu.qc): fails=[], warns=[]
+      cols={'qc_clipping': 'OK', 'qc_sync': 'OK (cung khung ADC kep, moc chung)', 'qc_missing': 'OK'}
